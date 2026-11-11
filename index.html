@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101525" />
+  <title>Secure Checkout — Card Payment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+    <section class="checkout" aria-label="Secure card checkout">
+      <div class="preview-panel">
+        <div class="panel-topline"><span class="secure-dot"></span><span>SECURE CHECKOUT</span></div>
+        <div class="card-stage">
+          <article class="bank-card" id="bankCard" aria-label="Live card preview">
+            <div class="card-face card-front">
+              <div class="card-top"><div class="chip"><i></i><i></i><i></i><i></i></div><span class="card-brand" id="cardBrand">CARD</span></div>
+              <div class="card-number" id="previewNumber">•••• •••• •••• ••••</div>
+              <div class="card-bottom">
+                <div><small>CARD HOLDER</small><strong id="previewName">YOUR NAME</strong></div>
+                <div class="expiry-preview"><small>EXPIRES</small><strong id="previewExpiry">MM/YY</strong></div>
+              </div>
+            </div>
+            <div class="card-face card-back">
+              <div class="magnetic-strip"></div>
+              <div class="signature-row"><span>AUTHORIZED SIGNATURE</span><strong id="previewCvv">•••</strong></div>
+              <small class="back-note">This card is for checkout preview only.</small>
+            </div>
+          </article>
+        </div>
+        <div class="preview-caption"><span class="pulse"></span> Your card preview updates as you type</div>
+        <div class="security-note"><span class="lock-icon">⌑</span><span><b>Protected checkout</b><small>Your details stay in this demo and are not transmitted.</small></span></div>
+      </div>
+
+      <div class="form-panel">
+        <div class="form-heading">
+          <span class="eyebrow">PAYMENT DETAILS</span>
+          <h1>Complete Payment</h1>
+          <p>Enter your card information to continue.</p>
+        </div>
+        <form id="paymentForm" novalidate>
+          <div class="field">
+            <label for="cardNumber">Card Number</label>
+            <div class="input-wrap"><input id="cardNumber" name="cardNumber" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder="1234 5678 9012 3456" required /></div>
+            <small class="error" id="numberError"></small>
+          </div>
+          <div class="field">
+            <label for="cardName">Card Holder</label>
+            <input id="cardName" name="cardName" autocomplete="cc-name" maxlength="26" placeholder="Name on card" required />
+            <small class="error" id="nameError"></small>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="expiry">Expiry Date</label>
+              <input id="expiry" name="expiry" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY" required />
+              <small class="error" id="expiryError"></small>
+            </div>
+            <div class="field">
+              <label for="cvv">CVV</label>
+              <input id="cvv" name="cvv" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="•••" required />
+              <small class="error" id="cvvError"></small>
+            </div>
+          </div>
+          <button class="pay-button" type="submit"><span>Pay Now</span><span class="button-arrow">→</span></button>
+          <p class="demo-disclaimer">Demo interaction · No real payment will be processed</p>
+        </form>
+        <div class="success-state" id="successState" aria-live="polite" hidden>
+          <div class="success-icon">✓</div>
+          <span class="eyebrow">PAYMENT COMPLETE</span>
+          <h2>Payment Successful!</h2>
+          <p>Your demo checkout has been completed successfully.</p>
+          <button type="button" class="reset-button" id="resetButton">Make another payment</button>
+        </div>
+        <div class="form-footer"><span>🔒 Encrypted demo experience</span><span>VISA · Mastercard · Amex</span></div>
+      </div>
+    </section>
+    <footer class="page-footer">A clean, interactive checkout experience <span>•</span> Built for demonstration</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
